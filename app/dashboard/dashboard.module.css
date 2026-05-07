@@ -587,14 +587,32 @@
   }
   .membershipContainer {
     flex-direction: column;
-    padding: 2rem;
+    padding: 1.75rem;
     text-align: center;
+    gap: 2rem;
+    border-radius: 16px;
   }
   .membershipSubtitle {
     max-width: 100%;
   }
+  .membershipInfo h2 {
+    font-size: 1.5rem;
+  }
+  .benefitList {
+    text-align: left;
+  }
+  .benefitItem {
+    font-size: 0.88rem;
+  }
   .membershipCta {
     width: 100%;
     min-width: unset;
+    padding: 1.75rem 1.25rem;
+  }
+  .priceValue {
+    font-size: 2rem;
+  }
+  .ebookGrid {
+    grid-template-columns: 1fr;
   }
 }
