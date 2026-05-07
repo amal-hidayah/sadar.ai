@@ -2,13 +2,25 @@
 
 import { useState } from 'react';
 import styles from './dashboard.module.css';
-import { Sparkles, ArrowLeft, Wind, Moon, Feather, Activity, CheckCircle2, Lock } from 'lucide-react';
+import { Sparkles, ArrowLeft, Wind, Moon, Feather, Activity, CheckCircle2, Lock, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 
 export default function DashboardPage() {
   const [input, setInput] = useState('');
+  const [formData, setFormData] = useState({
+    nama: '',
+    tanggalLahir: '',
+    hariLahir: '',
+    tempatLahir: '',
+    golonganDarah: '',
+    jamLahir: '',
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null);
+
+  const handleFormChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e?.preventDefault();
@@ -20,7 +32,7 @@ export default function DashboardPage() {
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: input }),
+        body: JSON.stringify({ text: input, formData }),
       });
 
       if (!response.ok) throw new Error('API Error');
@@ -75,11 +87,45 @@ export default function DashboardPage() {
             </div>
 
             <form onSubmit={handleSubmit}>
+              <div className={styles.formGrid}>
+                <div className={styles.inputGroup}>
+                  <label>Nama Lengkap</label>
+                  <input type="text" name="nama" value={formData.nama} onChange={handleFormChange} className={styles.inputField} placeholder="Contoh: Budi Santoso" required />
+                </div>
+                <div className={styles.inputGroup}>
+                  <label>Tanggal Lahir</label>
+                  <input type="date" name="tanggalLahir" value={formData.tanggalLahir} onChange={handleFormChange} className={styles.inputField} required />
+                </div>
+                <div className={styles.inputGroup}>
+                  <label>Hari Lahir</label>
+                  <input type="text" name="hariLahir" value={formData.hariLahir} onChange={handleFormChange} className={styles.inputField} placeholder="Contoh: Senin / Senin Legi" required />
+                </div>
+                <div className={styles.inputGroup}>
+                  <label>Tempat Lahir</label>
+                  <input type="text" name="tempatLahir" value={formData.tempatLahir} onChange={handleFormChange} className={styles.inputField} placeholder="Contoh: Jakarta" required />
+                </div>
+                <div className={styles.inputGroup}>
+                  <label>Golongan Darah (Untuk Sifat)</label>
+                  <select name="golonganDarah" value={formData.golonganDarah} onChange={handleFormChange} className={styles.inputField} required>
+                    <option value="">Pilih Golongan Darah...</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="AB">AB</option>
+                    <option value="O">O</option>
+                  </select>
+                </div>
+                <div className={styles.inputGroup}>
+                  <label>Jam Lahir (Optional)</label>
+                  <input type="time" name="jamLahir" value={formData.jamLahir} onChange={handleFormChange} className={styles.inputField} />
+                </div>
+              </div>
+
               <textarea
                 className={styles.textarea}
                 placeholder="Tuliskan keluh kesah Anda secara jujur di sini..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                required
               />
               <button 
                 type="submit" 
@@ -176,21 +222,117 @@ export default function DashboardPage() {
             <div className={`${styles.cardFull} ${styles.upgradeBanner}`}>
               <div className={styles.upgradeText}>
                 <h3>{result.hook_message || "Ingin Panduan yang Lebih Mendalam?"}</h3>
-                <p>Dapatkan E-book panduan penyelarasan energi gratis atau jadwalkan konsultasi langsung via WhatsApp dengan tim kami.</p>
+                <p>Lihat koleksi E-Book dan pilih panduan yang sesuai dengan fase kehidupan Anda di bawah ini.</p>
               </div>
-              <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20mendapatkan%20E-book%20atau%20konsultasi%20Sadar.ai" target="_blank" rel="noopener noreferrer" className={styles.btnUpgrade}>
-                Hubungi via WhatsApp
-              </a>
             </div>
 
-            <div style={{ gridColumn: '1 / -1', textAlign: 'center', marginTop: '2rem' }}>
-              <button 
-                onClick={() => { setResult(null); setInput(''); }} 
-                style={{ background: 'transparent', border: '1px solid var(--border)', padding: '0.75rem 1.5rem', borderRadius: '24px', cursor: 'pointer', fontWeight: '600' }}
-              >
-                Mulai Sesi Baru
-              </button>
+          </div>
+        )}
+
+        {/* EBOOK COLLECTION SECTION */}
+        {!isLoading && result && (
+          <div id="koleksi-ebook" className={styles.ebookSection}>
+            <div className={styles.ebookHeader}>
+              <h2>Koleksi E-Book Penyelarasan Energi</h2>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>Pilih panduan spesifik yang sesuai dengan fase kehidupan Anda saat ini.</p>
             </div>
+            <div className={styles.ebookGrid}>
+              <div className={styles.ebookCard}>
+                <BookOpen size={24} style={{ color: 'var(--accent-blue)' }} />
+                <div className={styles.ebookTitle}>Dasar Law of Attraction</div>
+                <div className={styles.ebookDesc}>Panduan dasar untuk memahami cara kerja semesta dan pikiran bawah sadar Anda.</div>
+                <div className={styles.ebookPrice}>Rp 49.000</div>
+                <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+              </div>
+              <div className={styles.ebookCard}>
+                <Wind size={24} style={{ color: 'var(--accent-green)' }} />
+                <div className={styles.ebookTitle}>Panduan Grounding & Meditasi</div>
+                <div className={styles.ebookDesc}>Teknik eksak pernapasan dan visualisasi untuk menghilangkan kecemasan.</div>
+                <div className={styles.ebookPrice}>Rp 59.000</div>
+                <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+              </div>
+              <div className={styles.ebookCard}>
+                <Activity size={24} style={{ color: 'var(--accent-purple)' }} />
+                <div className={styles.ebookTitle}>Menyembuhkan Inner Child</div>
+                <div className={styles.ebookDesc}>Langkah demi langkah memutus rantai trauma masa lalu dan memaafkan diri sendiri.</div>
+                <div className={styles.ebookPrice}>Rp 69.000</div>
+                <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+              </div>
+              <div className={styles.ebookCard}>
+                <Moon size={24} style={{ color: 'var(--accent-gold)' }} />
+                <div className={styles.ebookTitle}>Astrologi & Energi Bawaan</div>
+                <div className={styles.ebookDesc}>Membaca potensi diri berdasarkan tanggal, jam, dan tempat lahir.</div>
+                <div className={styles.ebookPrice}>Rp 89.000</div>
+                <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+              </div>
+              <div className={styles.ebookCard}>
+                <Sparkles size={24} style={{ color: 'var(--accent-blue)' }} />
+                <div className={styles.ebookTitle}>Masterclass: Vibrasi Kesuksesan</div>
+                <div className={styles.ebookDesc}>Panduan komprehensif untuk menarik kelimpahan materi dan kedamaian spiritual.</div>
+                <div className={styles.ebookPrice}>Rp 99.000</div>
+                <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MEMBERSHIP SECTION */}
+        {!isLoading && result && (
+          <div className={styles.membershipSection}>
+            <div className={styles.membershipContainer}>
+              <div className={styles.membershipInfo}>
+                <div className={styles.membershipBadge}>✦ MEMBERSHIP</div>
+                <h2>Gabung Komunitas Sadar.ai</h2>
+                <p className={styles.membershipSubtitle}>Dapatkan akses penuh ke seluruh ekosistem penyelarasan energi dan bertumbuh bersama komunitas yang sadar.</p>
+                <ul className={styles.benefitList}>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>Akses <strong>semua E-Book</strong> gratis (senilai Rp 365.000)</span>
+                  </li>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>Analisis Cakra & Energi <strong>mendalam tanpa batas</strong></span>
+                  </li>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>Grup eksklusif <strong>Komunitas Sadar</strong> (Telegram/WA)</span>
+                  </li>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>Live session <strong>meditasi & sharing</strong> bulanan</span>
+                  </li>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>Prioritas <strong>server AI</strong> untuk respons lebih cepat</span>
+                  </li>
+                  <li className={styles.benefitItem}>
+                    <CheckCircle2 size={20} className={styles.benefitIcon} />
+                    <span>E-Book baru setiap bulan <strong>langsung dikirim</strong></span>
+                  </li>
+                </ul>
+              </div>
+              <div className={styles.membershipCta}>
+                <div className={styles.membershipPrice}>
+                  <span className={styles.priceLabel}>Hanya</span>
+                  <span className={styles.priceValue}>Rp 99.000</span>
+                  <span className={styles.pricePeriod}>/bulan</span>
+                </div>
+                <button className={styles.btnMembership}>Gabung Membership Sekarang</button>
+                <p className={styles.membershipNote}>Bisa berhenti kapan saja. Tanpa kontrak.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MULAI SESI BARU */}
+        {!isLoading && result && (
+          <div style={{ textAlign: 'center', padding: '3rem 0 4rem' }}>
+            <button 
+              onClick={() => { setResult(null); setInput(''); }} 
+              style={{ background: 'transparent', border: '1px solid var(--border)', padding: '0.75rem 1.5rem', borderRadius: '24px', cursor: 'pointer', fontWeight: '600' }}
+            >
+              Mulai Sesi Baru
+            </button>
           </div>
         )}
       </main>

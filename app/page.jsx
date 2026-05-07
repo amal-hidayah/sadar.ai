@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import styles from './page.module.css';
-import { Sparkles, MessageCircle, ShieldCheck, Lock, Activity, Wind, BookOpen, ChevronRight, Star, Menu, X } from 'lucide-react';
+import { Sparkles, MessageCircle, ShieldCheck, Lock, Activity, Wind, BookOpen, ChevronRight, Star, Menu, X, Moon } from 'lucide-react';
 
 export default function LandingPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -160,45 +160,96 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* LEAD MAGNET SECTION */}
-      <section className={styles.leadMagnetSection}>
-        <div className={styles.leadContainer}>
-          <h2>Dapatkan E-book Gratis: Panduan Menemukan Arah Hidup</h2>
-          <p>Pelajari rahasia dasar menyelaraskan vibrasi dan hukum tarik-menarik. Kami akan mengirimkannya langsung ke WhatsApp Anda.</p>
-          <form className={styles.waForm} onSubmit={handleWaSubmit}>
-            <input type="text" name="phone" placeholder="Masukkan Nama Anda..." className={styles.waInput} required />
-            <button type="submit" className={styles.waButton}>
-              Kirim ke WhatsApp
-            </button>
-          </form>
+      {/* EBOOK COLLECTION SECTION */}
+      <section id="koleksi-ebook" className={styles.ebookSection}>
+        <div className={styles.ebookHeader}>
+          <h2>Koleksi E-Book Penyelarasan Energi</h2>
+          <p>Pilih panduan spesifik yang sesuai dengan fase kehidupan Anda saat ini untuk mempercepat proses penyelarasan.</p>
+        </div>
+        <div className={styles.ebookGrid}>
+          <div className={styles.ebookCard}>
+            <BookOpen size={32} style={{ color: 'var(--accent-blue)' }} />
+            <div className={styles.ebookTitle}>Dasar Law of Attraction</div>
+            <div className={styles.ebookDesc}>Panduan dasar untuk memahami cara kerja semesta dan pikiran bawah sadar Anda.</div>
+            <div className={styles.ebookPrice}>Rp 49.000</div>
+            <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+          </div>
+          <div className={styles.ebookCard}>
+            <Wind size={32} style={{ color: 'var(--accent-green)' }} />
+            <div className={styles.ebookTitle}>Panduan Grounding & Meditasi</div>
+            <div className={styles.ebookDesc}>Teknik eksak pernapasan dan visualisasi untuk menghilangkan kecemasan.</div>
+            <div className={styles.ebookPrice}>Rp 59.000</div>
+            <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+          </div>
+          <div className={styles.ebookCard}>
+            <Activity size={32} style={{ color: 'var(--accent-purple)' }} />
+            <div className={styles.ebookTitle}>Menyembuhkan Inner Child</div>
+            <div className={styles.ebookDesc}>Langkah demi langkah memutus rantai trauma masa lalu dan memaafkan diri sendiri.</div>
+            <div className={styles.ebookPrice}>Rp 69.000</div>
+            <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+          </div>
+          <div className={styles.ebookCard}>
+            <Moon size={32} style={{ color: 'var(--accent-gold)' }} />
+            <div className={styles.ebookTitle}>Astrologi & Energi Bawaan</div>
+            <div className={styles.ebookDesc}>Membaca potensi diri berdasarkan tanggal, jam, dan tempat lahir.</div>
+            <div className={styles.ebookPrice}>Rp 89.000</div>
+            <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+          </div>
+          <div className={styles.ebookCard}>
+            <Sparkles size={32} style={{ color: 'var(--accent-blue)' }} />
+            <div className={styles.ebookTitle}>Masterclass: Vibrasi Kesuksesan</div>
+            <div className={styles.ebookDesc}>Panduan komprehensif untuk menarik kelimpahan materi dan kedamaian spiritual.</div>
+            <div className={styles.ebookPrice}>Rp 99.000</div>
+            <button className={styles.btnBuyEbook}>Beli E-Book Ini</button>
+          </div>
         </div>
       </section>
 
-      {/* PRICING */}
-      <section id="pricing" className={styles.pricingSection}>
+      {/* MEMBERSHIP */}
+      <section id="pricing" className={styles.membershipSection}>
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Mulai Perjalanan Anda</h2>
+          <h2 className={styles.sectionTitle}>Gabung Komunitas Sadar.ai</h2>
+          <p className={styles.sectionSubtitle}>Dapatkan akses penuh ke seluruh ekosistem penyelarasan energi dan bertumbuh bersama komunitas yang sadar.</p>
         </div>
-        <div className={styles.pricingGrid}>
-          <div className={styles.pricingCard}>
-            <h3 className={styles.priceTitle}>Pencari Awal</h3>
-            <div className={styles.priceAmount}>Rp 0<span>/selamanya</span></div>
-            <ul className={styles.priceList}>
-              <li className={styles.priceItem}><CheckCircle2 size={16} className={styles.logoIcon} /> Akses curhat dasar</li>
-              <li className={styles.priceItem}><CheckCircle2 size={16} className={styles.logoIcon} /> Analisis emosi umum</li>
+        <div className={styles.membershipContainer}>
+          <div className={styles.membershipInfo}>
+            <div className={styles.membershipBadge}>✦ MEMBERSHIP</div>
+            <h3 className={styles.membershipTitle}>Kesadaran Penuh</h3>
+            <ul className={styles.benefitList}>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>Akses <strong>semua E-Book</strong> gratis (senilai Rp 365.000)</span>
+              </li>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>Analisis Cakra & Energi <strong>mendalam tanpa batas</strong></span>
+              </li>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>Grup eksklusif <strong>Komunitas Sadar</strong> (Telegram/WA)</span>
+              </li>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>Live session <strong>meditasi & sharing</strong> bulanan</span>
+              </li>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>Prioritas <strong>server AI</strong> untuk respons lebih cepat</span>
+              </li>
+              <li className={styles.benefitItem}>
+                <CheckCircle2 size={20} className={styles.benefitIcon} />
+                <span>E-Book baru setiap bulan <strong>langsung dikirim</strong></span>
+              </li>
             </ul>
-            <Link href="/dashboard" className={styles.btnSecondary} style={{ width: '100%' }}>Mulai Gratis</Link>
           </div>
-          <div className={`${styles.pricingCard} ${styles.popular}`}>
-            <div className={styles.popularBadge}>Paling Populer</div>
-            <h3 className={styles.priceTitle}>Kesadaran Penuh</h3>
-            <div className={styles.priceAmount}>Rp 99.000<span>/bulan</span></div>
-            <ul className={styles.priceList}>
-              <li className={styles.priceItem}><CheckCircle2 size={16} className={styles.logoIcon} /> Analisis Cakra & Energi mendalam</li>
-              <li className={styles.priceItem}><CheckCircle2 size={16} className={styles.logoIcon} /> Panduan Meditasi Eksak</li>
-              <li className={styles.priceItem}><CheckCircle2 size={16} className={styles.logoIcon} /> Prioritas server AI</li>
-            </ul>
-            <button className={styles.btnPrimary} style={{ width: '100%' }}>Upgrade Sekarang</button>
+          <div className={styles.membershipCta}>
+            <div className={styles.membershipPrice}>
+              <span className={styles.priceLabel}>Hanya</span>
+              <span className={styles.membershipPriceValue}>Rp 99.000</span>
+              <span className={styles.pricePeriod}>/bulan</span>
+            </div>
+            <button className={styles.btnMembership}>Gabung Membership Sekarang</button>
+            <p className={styles.membershipNote}>Bisa berhenti kapan saja. Tanpa kontrak.</p>
           </div>
         </div>
       </section>

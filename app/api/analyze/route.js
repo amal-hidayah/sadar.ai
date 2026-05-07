@@ -2,11 +2,23 @@ import { NextResponse } from 'next/server';
 
 export async function POST(req) {
   try {
-    const { text } = await req.json();
+    const { text, formData } = await req.json();
 
     if (!text) {
       return NextResponse.json({ error: 'Text input is required' }, { status: 400 });
     }
+
+    const userInfo = formData ? `
+[DATA PENGGUNA]
+Nama: ${formData.nama}
+Tanggal Lahir: ${formData.tanggalLahir}
+Hari Lahir: ${formData.hariLahir}
+Tempat Lahir: ${formData.tempatLahir}
+Golongan Darah: ${formData.golonganDarah}
+Jam Lahir: ${formData.jamLahir || 'Tidak diisi'}
+
+Gunakan data golongan darah untuk menganalisis sifat dasar, dan data kelahiran untuk menganalisis elemen/energi bawaan pengguna.
+` : '';
 
     const apiKey = process.env.GROQ_API_KEY;
 
@@ -23,7 +35,7 @@ export async function POST(req) {
           "Pisahkan antara keinginan ego dan kebutuhan jiwa. Tuliskan 3 hal esensial yang benar-benar Anda perlukan bulan ini.",
           "Berhenti membandingkan garis waktu hidup Anda dengan orang lain di media sosial."
         ],
-        hook_message: "Kedamaian dimulai saat Anda berhenti melawan arus dan mulai memahami Grand Design Anda. Mulailah perjalanan Anda dengan panduan e-book meditasi kami."
+        hook_message: "Kedamaian dimulai saat Anda berhenti melawan arus dan mulai memahami Grand Design Anda."
       });
     }
 
@@ -51,25 +63,25 @@ ATURAN TONE (WAJIB):
 - Jangan gunakan nasihat pasaran seperti "tetap semangat" atau "bersabar". Gunakan bahasa kuantum dan spiritual seperti "menurunkan resistensi", "menyelaraskan frekuensi", "melepaskan blockages".
 
 ATURAN LOGIKA & KESPESIFIKAN:
-1. "emotional_state": Jangan hanya bilang "Anda stres". Jelaskan vibrasi dominan mereka saat ini (misal: "Anda sedang beroperasi pada frekuensi kekurangan (scarcity) yang dipicu oleh rasa takut").
-2. "grand_design": Jelaskan hukum semesta apa yang sedang bekerja pada mereka. Mengapa semesta memanifestasikan masalah ini kepada mereka? (Hukum Cermin / Law of Reflection).
+1. "emotional_state": Jangan hanya bilang "Anda stres". Jelaskan vibrasi dominan mereka saat ini (misal: "Anda sedang beroperasi pada frekuensi kekurangan (scarcity) yang dipicu oleh rasa takut"). Kaitkan juga dengan sifat berdasarkan Golongan Darah yang diinputkan.
+2. "grand_design": Jelaskan hukum semesta apa yang sedang bekerja pada mereka. Mengapa semesta memanifestasikan masalah ini kepada mereka? Kaitkan dengan elemen lahir mereka jika memungkinkan.
 3. "cakra_analysis": Sebutkan spesifik cakra mana yang tersumbat, warna cakranya, dan bagaimana penyumbatan itu bermanifestasi pada fisik/psikologis mereka.
 4. "action_plan": WAJIB memberikan teknik meditasi atau visualisasi yang sangat spesifik. Contoh: "Duduk bersila selama 10 menit, visualisasikan cahaya hijau di tengah dada (Cakra Jantung), tarik napas 4 detik, tahan 4 detik, dan ucapkan repetisi mantra 'Saya mengizinkan kelimpahan mengalir' sebanyak 33 kali". Jangan berikan saran umum seperti "Coba meditasi". Beri instruksi eksak.
-5. Jika keluhan terlalu singkat, minta "tanggal_lahir" atau "jam_lahir" di \`missing_data\` untuk alasan menghitung elemen Bazi/Fengshui energi mereka.
+5. "missing_data": Array kosong jika data dirasa cukup. Isi dengan data spesifik lain jika sangat diperlukan.
 
 Anda WAJIB mengembalikan HANYA JSON valid tanpa markdown formatting:
 {
   "emotional_state": string (Analisis frekuensi/vibrasi emosional saat ini secara spesifik),
-  "missing_data": [ string ] (Array kosong jika dirasa cukup. Isi dengan "tanggal_lahir" atau "jam_lahir" jika input terlalu pendek agar bisa dikaitkan ke energi bawaan Fengshui/Astrologi),
+  "missing_data": [ string ] (Array kosong jika dirasa cukup.),
   "grand_design": string (Penjelasan spesifik mengapa semesta menghadirkan situasi ini berdasarkan Hukum Tarik-Menarik dan pelajaran jiwa mereka),
   "cakra_analysis": string (Identifikasi 1-2 Cakra spesifik yang terblokir, warna, letak, dan alasan logis penyumbatannya),
   "action_plan": [ string ] (Array 3 langkah: 1 rutinitas/habit baru, 1 teknik meditasi/pernapasan yang eksak dengan durasi/cara, 1 skrip jurnal/afirmasi spesifik),
-  "hook_message": string (Pesan penutup kuat tentang Law of Attraction yang mengajak mereka mengambil e-book panduan penyelarasan energi)
-}\``
+  "hook_message": string (Pesan penutup kuat tentang menyelaraskan energi)
+}`
           },
           {
             role: "user",
-            content: text
+            content: userInfo + "\n\n[KELUHAN]\n" + text
           }
         ],
         temperature: 0.7
